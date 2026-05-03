@@ -1,10 +1,10 @@
 # ParkEase
 
-ParkEase is a full-stack parking management system built with Flask and SQLite that models real-world parking workflows across users and administrators. The system enables vehicle management, parking allocation, booking lifecycle handling, and administrative control within a unified platform.
+ParkEase is a full-stack parking management system that models real-world parking workflows across users and administrators. It enables vehicle management, parking allocation, booking lifecycle handling, and administrative control within a unified platform.
 
 ## Overview
 
-ParkEase is designed as an operational system rather than a simple CRUD application. It handles the complete lifecycle of parking from user registration and vehicle management to booking, cancellation, and administrative oversight—while maintaining consistent data relationships across users, vehicles, parking lots, and bookings.
+ParkEase is designed as an operational system rather than a simple CRUD application. It manages the complete lifecycle of parking from user registration and vehicle management to booking, cancellation, and administrative oversight—while maintaining consistent data relationships across users, vehicles, parking lots, and bookings.
 
 ## Key Features
 
@@ -33,7 +33,7 @@ The application separates responsibilities across core components:
 * `templates/` – UI layer using Jinja templates
 * `static/` – styling and frontend assets
 
-```text id="u4wq8p"
+```text
 parking-system/
 ├── app.py
 ├── functions.py
@@ -70,35 +70,41 @@ The system uses a relational SQLite database with key entities:
 
 A migration script (`migrate_vehicles.py`) demonstrates schema evolution from a single-vehicle model to a scalable multi-vehicle design.
 
+## Design Approach
+
+ParkEase is structured to separate request handling from business logic, ensuring maintainability as the system grows. The introduction of a dedicated vehicles table and migration script reflects an iterative approach to schema design, allowing the system to evolve from a simple model to a more scalable multi-entity structure.
+
+The system emphasizes consistency in data relationships and state management, particularly in booking workflows where parking spots transition between available and occupied states.
+
 ## Getting Started
 
 ### 1. Install dependencies
 
-```id="p1"
+```
 pip install flask
 ```
 
 ### 2. Initialize database
 
-```id="p2"
+```
 python database.py
 ```
 
 ### 3. Run the application
 
-```id="p3"
+```
 python app.py
 ```
 
 Access the application at:
 
-```id="p4"
+```
 http://localhost:5000
 ```
 
 ## What This Project Demonstrates
 
-* Design of a multi-entity relational system with evolving schema
+* Design of a relational system with evolving schema and real-world data relationships
 * Implementation of booking lifecycle management and state transitions
 * Separation of routing and business logic in a Flask application
 * Practical handling of real-world workflows beyond basic CRUD
@@ -107,8 +113,8 @@ http://localhost:5000
 
 ## Future Improvements
 
-* Replace session-based auth with token-based authentication
-* Improve password security using adaptive hashing
+* Replace session-based authentication with token-based authentication
+* Improve password security using adaptive hashing (bcrypt/Argon2)
 * Add automated testing
 * Introduce database migrations and versioning
 * Enhance admin controls and role management
