@@ -4,7 +4,7 @@ ParkEase is a full-stack parking management system built with Flask and SQLite t
 
 ## Overview
 
-ParkEase is designed as an operational system rather than a simple CRUD application. It handles the complete lifecycle of parking—from user registration and vehicle management to booking, cancellation, and administrative oversight—while maintaining consistent data relationships across users, vehicles, parking lots, and bookings.
+ParkEase is designed as an operational system rather than a simple CRUD application. It handles the complete lifecycle of parking from user registration and vehicle management to booking, cancellation, and administrative oversight—while maintaining consistent data relationships across users, vehicles, parking lots, and bookings.
 
 ## Key Features
 
